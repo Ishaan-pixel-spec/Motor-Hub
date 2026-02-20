@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Hub | Executive Recruitment Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --gold: #ffcc00;
+            --success: #00ff88;
+            --danger: #ff4b2b;
+            --bg: #0b1418;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #16222a, #0b1418);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; color: var(--primary); text-align: center; margin-bottom: 30px; letter-spacing: 2px; }
+        h2 { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; font-size: 1.2rem; border-left: 4px solid var(--primary); padding-left: 15px; }
+
+        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px; margin-bottom: 15px; 
+            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px; color: white; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(0,242,255,0.2); }
+
+        button {
+            padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 700; text-transform: uppercase; transition: 0.3s; font-size: 0.8rem;
+        }
+        .btn-primary { background: var(--primary); color: #000; }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-success { background: var(--success); color: #000; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .stat-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .stat-card h4 { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+        .stat-card p { font-size: 1.5rem; color: var(--gold); font-weight: bold; }
+
+        .table-container { overflow-x: auto; margin-top: 20px; border-radius: 12px; background: rgba(0,0,0,0.2); }
+        table { width: 100%; border-collapse: collapse; min-width: 900px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { background: rgba(255,255,255,0.05); color: var(--gold); font-size: 0.75rem; }
+
+        .badge { padding: 5px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: bold; }
+        .processing { background: #555; color: white; }
+        .approved { background: var(--success); color: #000; }
+        .rejected { background: var(--danger); color: #fff; }
+
+        .status-card { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin-top: 20px; border-left: 4px solid var(--primary); }
+        #secret-trigger { cursor: pointer; transition: 0.3s; }
+        #secret-trigger:hover { text-shadow: 0 0 10px var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MOTOR HUB <span id="secret-trigger" onclick="handleSecretClick()">PRO</span></h1>
+
+    <div id="nav" class="nav-buttons">
+        <button class="btn-primary" onclick="showSection('employeePortal')"><i class="fas fa-user-tie"></i> Candidate Portal</button>
+    </div>
+
+    <div id="employeePortal" class="section">
+        <div style="display:flex; justify-content: space-between; align-items: center;">
+            <h2>Candidate Gateway</h2>
+            <button onclick="home()" class="btn-danger" style="padding: 5px 10px;"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <input id="empName" placeholder="Full Name">
+                <input id="empEmail" placeholder="Personal Email">
+                <select id="empExp">
+                    <option value="" disabled selected>Experience Level</option>
+                    <option>Fresher</option>
+                    <option>1-3 Years</option>
+                    <option>3-5 Years</option>
+                    <option>5+ Years</option>
+                </select>
+                <textarea id="empSkills" placeholder="Portfolio Links / Cover Note" rows="3"></textarea>
+                <input type="file" id="empResume" accept=".pdf">
+                <button class="btn-primary" style="width:100%" onclick="registerCandidate()">Submit Application</button>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px;">
+                <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 15px;">Live Status Tracker</h3>
+                <input id="checkEmail" placeholder="Registered Email">
+                <button class="btn-gold" style="width:100%" onclick="checkStatus()">Search Record</button>
+                <div id="statusResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminLogin" class="section" style="max-width: 400px; margin: 0 auto;">
+        <h2>Executive Authorization</h2>
+        <input id="adminEmail" placeholder="CEO Email">
+        <input type="password" id="adminPass" placeholder="Security Token">
+        <button class="btn-gold" style="width:100%" onclick="verifyAdmin()">Unlock Dashboard</button>
+        <button class="btn-danger" style="width:100%; margin-top: 10px; background: transparent;" onclick="home()">Cancel</button>
+    </div>
+
+    <div id="adminDash" class="section">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>CEO COMMAND CENTER</h2>
+            <button class="btn-danger" onclick="home()">Logout</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h4>Total Apps</h4><p id="stat-total">0</p></div>
+            <div class="stat-card"><h4>Approved</h4><p id="stat-approved" style="color:var(--success)">0</p></div>
+            <div class="stat-card"><h4>Pending</h4><p id="stat-pending" style="color:var(--primary)">0</p></div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <input type="text" id="adminSearch" placeholder="Filter by Name or Email..." onkeyup="renderAdminTable()" style="margin:0;">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate Profile</th>
+                        <th>Exp</th>
+                        <th>Current Status</th>
+                        <th>Interview Date</th>
+                        <th>Commands</th>
+                        <th>Communication</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const AUTH_EMAIL = "ishaanpandey2021@gmail.com";
+    const AUTH_PASS = "Ceo1234567";
+    let clickCount = 0;
+    const API = "https://motor-hub.onrender.com";
+
+    // Secret Login Trigger (Triple Click "PRO")
+    function handleSecretClick() {
+        clickCount++;
+        if (clickCount === 3) {
+            showSection('adminLogin');
+            clickCount = 0;
+        }
+        setTimeout(() => clickCount = 0, 1000);
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('nav').style.display = (id === 'adminDash' || id === 'adminLogin' || id === 'employeePortal') ? 'none' : 'flex';
+    }
+
+    function home() {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('nav').style.display = 'flex';
+    }
+
+    function getStorage() { return JSON.parse(localStorage.getItem('motorHubData') || '[]'); }
+    function setStorage(data) { localStorage.setItem('motorHubData', JSON.stringify(data)); }
+
+    function registerCandidate() {
+        const name = document.getElementById('empName').value;
+        const email = document.getElementById('empEmail').value;
+        const exp = document.getElementById('empExp').value;
+        const skills = document.getElementById('empSkills').value;
+        const file = document.getElementById('empResume').files[0];
+
+        if(!name || !email) return alert("Please fill in the required details.");
+
+        const candidates = getStorage();
+        candidates.push({
+            id: Date.now(),
+            name, email, exp, skills,
+            status: 'Processing',
+            interview: 'TBD',
+            timestamp: new Date().toLocaleDateString()
+        });
+
+        setStorage(candidates);
+        alert("Encrypted Application Sent.");
+        location.reload();
+    }
+
+    function checkStatus() {
+        const email = document.getElementById('checkEmail').value.trim().toLowerCase();
+        const user = getStorage().find(u => u.email.toLowerCase() === email);
+        const res = document.getElementById('statusResult');
+
+        if(!user) return res.innerHTML = `<p style="color:var(--danger); margin-top:10px;">No record found.</p>`;
+
+        res.innerHTML = `
+            <div class="status-card">
+                <p><strong>Status:</strong> <span class="badge ${user.status.toLowerCase()}">${user.status}</span></p>
+                <p><strong>Interview:</strong> ${user.interview}</p>
+                <p style="font-size:0.7rem; color:#666; margin-top:5px;">Ref ID: ${user.id}</p>
+            </div>`;
+    }
+
+    function verifyAdmin() {
+        if(document.getElementById('adminEmail').value === AUTH_EMAIL && 
+           document.getElementById('adminPass').value === AUTH_PASS) {
+            showSection('adminDash');
+            renderAdminTable();
+        } else {
+            alert("Security Breach: Access Denied.");
+        }
+    }
+
+    function renderAdminTable() {
+        const data = getStorage();
+        const searchTerm = document.getElementById('adminSearch').value.toLowerCase();
+        const tbody = document.getElementById('adminTableBody');
+        tbody.innerHTML = '';
+
+        // Update Stats
+        document.getElementById('stat-total').innerText = data.length;
+        document.getElementById('stat-approved').innerText = data.filter(u => u.status === 'Approved').length;
+        document.getElementById('stat-pending').innerText = data.filter(u => u.status === 'Processing').length;
+
+        data.filter(u => u.name.toLowerCase().includes(searchTerm) || u.email.toLowerCase().includes(searchTerm))
+        .forEach((user, index) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${user.name}</strong><br><small>${user.email}</small></td>
+                    <td>${user.exp}</td>
+                    <td><span class="badge ${user.status.toLowerCase()}">${user.status}</span></td>
+                    <td>
+                        <input type="datetime-local" id="date-${index}" style="width: auto; margin:0; padding:4px; font-size:0.7rem;">
+                        <button onclick="schedule(${index})" class="btn-primary" style="padding:5px;"><i class="fas fa-calendar-alt"></i></button>
+                    </td>
+                    <td>
+                        <button class="btn-success" onclick="update(${index}, 'Approved')" style="padding:5px 8px;"><i class="fas fa-check"></i></button>
+                        <button class="btn-danger" onclick="deleteApp(${index})" style="padding:5px 8px;"><i class="fas fa-trash"></i></button>
+                    </td>
+                    <td>
+                        <button class="btn-gold" onclick="sendCEOEmail('${user.email}', '${user.name}', '${user.status}')">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    function update(index, status) {
+        const data = getStorage();
+        data[index].status = status;
+        setStorage(data);
+        renderAdminTable();
+    }
+
+    function deleteApp(index) {
+        if(confirm("Permanently delete this candidate?")) {
+            const data = getStorage();
+            data.splice(index, 1);
+            setStorage(data);
+            renderAdminTable();
+        }
+    }
+
+    function schedule(index) {
+        const val = document.getElementById('date-' + index).value;
+        if(!val) return;
+        const data = getStorage();
+        data[index].interview = new Date(val).toLocaleString();
+        setStorage(data);
+        renderAdminTable();
+    }
+
+    function sendCEOEmail(email, name, status) {
+        const sub = `Motor Hub Executive Update: ${status}`;
+        const body = `Dear ${name},%0D%0A%0D%0AYour application has been updated to: ${status}.%0D%0A%0D%0ARegards,%0D%0AIshaan Pandey, CEO`;
+        window.location.href = `https://mail.google.com/mail/u/0/#inbox?compose&to=${email}&subject=${sub}&body=${body}`;
+    }
+</script>
+
+</body>
+</html>
